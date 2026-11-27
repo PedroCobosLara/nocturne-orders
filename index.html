@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Nocturne Orders · Demo</title>
+  <meta name="description" content="Panel de gestión de pedidos de Nocturne Souls (versión demo con datos de ejemplo).">
+  <link rel="stylesheet" href="assets/style.css">
+  <script>
+    try { document.documentElement.dataset.theme = localStorage.getItem("tema") || (matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark"); } catch (e) {}
+  </script>
+</head>
+<body>
+<div id="estrellas" aria-hidden="true"></div>
+<header class="top">
+  <a class="brand" href="#panel">Nocturne Souls <small>· Orders</small></a>
+  <nav>
+    <span id="menu" class="menu" hidden>
+      <a href="#panel">Pedidos</a>
+      <a href="#importar">Importar CSV</a>
+      <a href="#login" id="salir">Salir</a>
+    </span>
+    <button id="tema" class="toggle" type="button" aria-label="Cambiar entre modo claro y oscuro">Tema</button>
+  </nav>
+</header>
+
+<main class="wrap">
+  <p class="flash nota">Versión demo: los datos son inventados y se guardan solo en tu navegador. La base de datos real (Oracle SQL y PL/SQL) está en la carpeta <code>sql</code> del repositorio.</p>
+
+  <!-- LOGIN -->
+  <section id="vista-login" hidden>
+    <div class="card login rise">
+      <h1>Acceso</h1>
+      <p class="muted">Panel privado de pedidos de Nocturne Souls.</p>
+      <p id="login-error" class="flash err" hidden></p>
+      <form id="form-login" novalidate>
+        <label class="campo">Usuario (3 a 20 letras, números o _) <input id="usuario" value="demo" autocomplete="username"></label>
+        <label class="campo">Contraseña (mínimo 8 caracteres) <input id="clave" type="password" value="demo1234" autocomplete="current-password"></label>
+        <button class="btn" type="submit">Entrar</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- PANEL -->
+  <section id="vista-panel" hidden>
+    <h1 class="rise">Pedidos</h1>
+    <section class="stats">
+      <article class="card rise" style="--i:1"><p class="muted">Ventas</p><p class="num" id="s-ventas">—</p></article>
+      <article class="card rise" style="--i:2"><p class="muted">Pedidos</p><p class="num" id="s-pedidos">—</p></article>
+      <article class="card rise" style="--i:3"><p class="muted">Ticket medio</p><p class="num" id="s-ticket">—</p></article>
+      <article class="card rise" style="--i:4"><p class="muted">Por enviar</p><p class="num" id="s-abiertos">—</p></article>
+    </section>
+    <section class="dos">
+      <div class="card rise" style="--i:5">
+        <h2>Filtros</h2>
+        <label class="campo">Buscar <input id="q" placeholder="Pedido, cliente o prenda"></label>
+        <label class="campo">Estado
+          <select id="f-estado">
+            <option value="">Todos</option>
+            <option value="pendiente">Pendiente</option><option value="en_produccion">En producción</option>
+            <option value="enviado">Enviado</option><option value="entregado">Entregado</option>
+          </select>
+        </label>
+        <div class="fila">
+          <label class="campo">Desde <input id="desde" type="date"></label>
+          <label class="campo">Hasta <input id="hasta" type="date"></label>
+        </div>
+        <button id="limpiar" class="btn ghost" type="button">Limpiar</button>
+      </div>
+      <div class="card rise" style="--i:6"><h2>Prendas más vendidas</h2><div id="top"></div></div>
+    </section>
+    <section class="card tabla rise" style="--i:7">
+      <div class="scroll">
+        <table>
+          <thead><tr><th>Pedido</th><th>Fecha</th><th>Cliente</th><th>Prenda</th><th>Uds</th><th>Total</th><th>Estado</th></tr></thead>
+          <tbody id="filas"></tbody>
+        </table>
+      </div>
+    </section>
+  </section>
+
+  <!-- IMPORTAR -->
+  <section id="vista-importar" hidden>
+    <div class="card rise">
+      <h1>Importar pedidos</h1>
+      <p class="muted">Sube el CSV que exporta Shopify. Si un pedido ya existe, se actualiza sin perder su estado.</p>
+      <p id="aviso" class="flash" hidden></p>
+      <form id="form-import" class="fila">
+        <input id="csv" type="file" accept=".csv" required>
+        <button class="btn" type="submit">Importar</button>
+        <a class="btn ghost" href="sample-orders.csv" download>Descargar CSV de ejemplo</a>
+        <button id="reset" class="btn ghost" type="button">Restablecer datos de ejemplo</button>
+      </form>
+    </div>
+  </section>
+</main>
+<script src="assets/app.js"></script>
+<script src="assets/demo.js"></script>
+</body>
+</html>

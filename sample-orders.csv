@@ -1,0 +1,13 @@
+Name,Email,Created at,Lineitem name,Lineitem quantity,Total,Shipping Name
+#1001,ana.ejemplo@example.com,2026-10-03 11:20:00,Angel - Zip Hoodie,1,35.00,Ana Ejemplo
+#1002,luis.ejemplo@example.com,2026-10-05 18:02:00,Kill Angel - Hoodie,1,35.00,Luis Ejemplo
+#1003,marta.ejemplo@example.com,2026-10-09 09:45:00,Angel - Sweatpants,1,30.00,Marta Ejemplo
+#1004,carlos.ejemplo@example.com,2026-10-14 21:10:00,Nocturne Love - Zip Boxy Hoodie,1,34.99,Carlos Ejemplo
+#1005,sofia.ejemplo@example.com,2026-10-18 13:33:00,Leopard - Top,2,29.98,Sofía Ejemplo
+#1006,diego.ejemplo@example.com,2026-10-22 17:50:00,Angel - Zip Hoodie,1,35.00,Diego Ejemplo
+#1007,lucia.ejemplo@example.com,2026-10-27 10:05:00,Flower - Sweatpants,1,30.00,Lucía Ejemplo
+#1008,pablo.ejemplo@example.com,2026-11-02 19:40:00,Angel - Zip Hoodie,2,70.00,Pablo Ejemplo
+#1009,irene.ejemplo@example.com,2026-11-06 12:15:00,NS - Camo Long Sleeve,1,30.00,Irene Ejemplo
+#1010,hugo.ejemplo@example.com,2026-11-11 16:25:00,Nocturne Love - Straight Leg Sweatpants,1,29.99,Hugo Ejemplo
+#1011,vera.ejemplo@example.com,2026-11-16 20:55:00,Kill Angel - Hoodie,1,35.00,Vera Ejemplo
+#1012,adrian.ejemplo@example.com,2026-11-21 08:30:00,Angel - Sweatpants,1,30.00,Adrián Ejemplo
