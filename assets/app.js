@@ -20,3 +20,13 @@ document.getElementById("tema").addEventListener("click", () => {
 
 // Al cambiar el estado de un pedido se envía su formulario
 document.querySelectorAll("select[data-auto]").forEach((s) => s.addEventListener("change", () => s.form.submit()));
+
+// Contacto: diálogo independiente de las rutas del panel.
+const contactoDialog = document.getElementById("contacto");
+document.getElementById("abrir-contacto").addEventListener("click", () => contactoDialog.showModal());
+contactoDialog.addEventListener("click", (event) => {
+  if (event.target === contactoDialog) {
+    const r = contactoDialog.getBoundingClientRect();
+    if (event.clientX < r.left || event.clientX > r.right || event.clientY < r.top || event.clientY > r.bottom) contactoDialog.close();
+  }
+});
